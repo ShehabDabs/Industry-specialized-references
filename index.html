@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="نظام إدارة المراجع المتخصصة - كلية الآداب جامعة المنوفية - قسم المكتبات والمعلومات">
+    <meta name="keywords" content="مراجع، قواميس، موسوعات، جامعة المنوفية، مكتبات، معلومات">
+    <meta name="author" content="قسم المكتبات والمعلومات - جامعة المنوفية">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>مشروع صناعة المراجع المتخصصة - جامعة المنوفية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <!-- شريط التحميل -->
+    <div id="loading-bar" class="loading-bar"></div>
+
+    <!-- خلفية جرافيكية متحركة -->
+    <canvas id="bg-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- زر القائمة للموبايل -->
+    <button id="mobile-menu-toggle" class="mobile-menu-toggle" aria-label="فتح القائمة">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- الهيدر -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    <div class="logo-text">
+                        <h1>مشروع صناعة المراجع المتخصصة</h1>
+                        <p>كلية الآداب - جامعة المنوفية - قسم المكتبات والمعلومات</p>
+                    </div>
+                </div>
+                <nav class="nav" id="main-nav">
+                    <ul>
+                        <li><a href="#home" class="nav-link active">الرئيسية</a></li>
+                        <li><a href="#add-reference" class="nav-link">إضافة مرجع</a></li>
+                        <li><a href="#browse-references" class="nav-link">تصفح المراجع</a></li>
+                        <li><a href="#team-dashboard" class="nav-link">لوحة الفريق</a></li>
+                        <li><a href="#about" class="nav-link">حول المشروع</a></li>
+                    </ul>
+                </nav>
+                <div class="header-controls">
+                    <button id="dark-mode-toggle" class="btn btn-outline" aria-label="تبديل الوضع الداكن" title="تبديل الوضع الداكن">
+                        <svg id="dark-mode-icon" viewBox="0 0 24 24" class="btn-icon" fill="none" stroke="currentColor">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main">
+        <!-- الصفحة الرئيسية -->
+        <section id="home" class="page-section active">
+            <!-- قسم البطل -->
+            <div class="hero">
+                <div class="hero-bg"></div>
+                <div class="container">
+                    <div class="hero-content">
+                        <h2 class="hero-title">نظام إدارة المراجع العلمية المتخصصة</h2>
+                        <p class="hero-subtitle">منصة شاملة لإنشاء وإدارة المصادر المرجعية المتخصصة في مختلف المجالات العلمية والأكاديمية</p>
+                        <div class="hero-buttons">
+                            <button class="btn btn-primary" onclick="navigateTo('add-reference')">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                                إضافة مرجع جديد
+                            </button>
+                            <button class="btn btn-secondary" onclick="navigateTo('browse-references')">
+                                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <path d="m21 21-4.35-4.35"></path>
+                                </svg>
+                                تصفح المراجع
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+<!-- أنواع المراجع -->
+            <div class="features">
+                <div class="container">
+                    <h3 class="section-title">أنواع المراجع المدعومة</h3>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                </svg>
+                            </div>
+                            <h4>القواميس</h4>
+                            <p>قواميس متخصصة في مختلف المجالات العلمية والتقنية</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                                </svg>
+                            </div>
+                            <h4>الموسوعات</h4>
+                            <p>موسوعات شاملة تغطي المعرفة في تخصصات متنوعة</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                    <polyline points="10 9 9 9 8 9"></polyline>
+                                </svg>
+                            </div>
+                            <h4>الأدلة</h4>
+                            <p>أدلة إرشادية ومرجعية للباحثين والطلاب</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="12" y1="18" x2="12" y2="12"></line>
+                                    <line x1="9" y1="15" x2="15" y2="15"></line>
+                                </svg>
+                            </div>
+                            <h4>الببليوجرافيات</h4>
+                            <p>قوائم ببليوجرافية منظمة للمصادر والمراجع</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- فريق العمل -->
+            <div class="team">
+                <div class="container">
+                    <h3 class="section-title">فريق العمل</h3>
+                    <div class="team-grid">
+                        <div class="team-member">
+                            <div class="member-avatar" data-member="shehab">
+                                <img src="https://ui-avatars.com/api/?name=%D8%B4%D9%87%D8%A7%D8%A8%20%D8%AF%D8%B9%D8%A8%D8%B3&background=1a237e&color=ffffff&size=256&rounded=true" alt="شهاب دعبس">
+                                <button class="avatar-edit" data-member="shehab" title="تعديل الصورة">✎</button>
+                            </div>
+                            <h4>شهاب دعبس</h4>
+                            <div class="member-stats">
+                                <span>المساهمات: <strong id="shehab-contributions">0</strong></span>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-avatar" data-member="samaa">
+                                <img src="https://ui-avatars.com/api/?name=%D8%B3%D9%85%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AE%D8%B4%D9%86&background=534bae&color=ffffff&size=256&rounded=true" alt="سماء الخشن">
+                                <button class="avatar-edit" data-member="samaa" title="تعديل الصورة">✎</button>
+                            </div>
+                            <h4>سماء الخشن</h4>
+                            <div class="member-stats">
+                                <span>المساهمات: <strong id="samaa-contributions">0</strong></span>
+                            </div>
+                        </div>
+                        <div class="team-member">
+                            <div class="member-avatar" data-member="fatima">
+                                <img src="https://ui-avatars.com/api/?name=%D9%81%D8%A7%D8%B7%D9%85%D8%A9%20%D8%B4%D8%B1%D9%8A%D9%81&background=ff6f00&color=ffffff&size=256&rounded=true" alt="فاطمة شريف">
+                                <button class="avatar-edit" data-member="fatima" title="تعديل الصورة">✎</button>
+                            </div>
+                            <h4>فاطمة شريف</h4>
+                            <div class="member-stats">
+                                <span>المساهمات: <strong id="fatima-contributions">0</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الإحصائيات -->
+            <div class="stats">
+                <div class="container">
+                    <h3 class="section-title">إحصائيات المشروع</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                </svg>
+                            </div>
+                            <div class="stat-number" id="total-references">0</div>
+                            <div class="stat-label">إجمالي المراجع</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                </svg>
+                            </div>
+                            <div class="stat-number" id="total-dictionaries">0</div>
+                            <div class="stat-label">القواميس</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                                </svg>
+                            </div>
+                            <div class="stat-number" id="total-encyclopedias">0</div>
+                            <div class="stat-label">الموسوعات</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                </svg>
+                            </div>
+                            <div class="stat-number" id="total-guides">0</div>
+                            <div class="stat-label">الأدلة</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+<!-- صفحة إضافة مرجع -->
+        <section id="add-reference" class="page-section">
+            <div class="container">
+                <div class="page-header">
+                    <h2>إضافة مرجع جديد</h2>
+                    <p>أضف مرجعاً جديداً إلى مكتبة المراجع المتخصصة</p>
+                </div>
+
+                <form id="add-reference-form" class="reference-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="title">عنوان المرجع *</label>
+                            <input type="text" id="title" name="title" required placeholder="أدخل عنوان المرجع">
+                        </div>
+                        <div class="form-group">
+                            <label for="author">المؤلف/المحرر *</label>
+                            <input type="text" id="author" name="author" required placeholder="أدخل اسم المؤلف">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="type">نوع المرجع *</label>
+                            <select id="type" name="type" required>
+                                <option value="">اختر نوع المرجع</option>
+                                <option value="قاموس">قاموس</option>
+                                <option value="موسوعة">موسوعة</option>
+                                <option value="دليل">دليل</option>
+                                <option value="ببلوجرافيا">ببلوجرافيا</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">التصنيف الموضوعي *</label>
+                            <select id="category" name="category" required>
+                                <option value="">اختر التصنيف</option>
+                                <option value="علوم الحاسوب">علوم الحاسوب</option>
+                                <option value="الطب والصحة">الطب والصحة</option>
+                                <option value="الهندسة">الهندسة</option>
+                                <option value="العلوم الطبيعية">العلوم الطبيعية</option>
+                                <option value="العلوم الاجتماعية">العلوم الاجتماعية</option>
+                                <option value="الأدب واللغة">الأدب واللغة</option>
+                                <option value="التاريخ">التاريخ</option>
+                                <option value="الفلسفة">الفلسفة</option>
+                                <option value="التربية">التربية</option>
+                                <option value="الاقتصاد">الاقتصاد</option>
+                                <option value="القانون">القانون</option>
+                                <option value="الفنون">الفنون</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contributor">المساهم *</label>
+                        <select id="contributor" name="contributor" required>
+                            <option value="">اختر المساهم</option>
+                            <option value="شهاب دعبس">شهاب دعبس</option>
+                            <option value="سماء الخشن">سماء الخشن</option>
+                            <option value="فاطمة شريف">فاطمة شريف</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">وصف المرجع *</label>
+                        <textarea id="description" name="description" rows="4" required placeholder="اكتب وصفاً مختصراً للمرجع وأهدافه"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="content">المحتوى التفصيلي *</label>
+                        <textarea id="content" name="content" rows="8" required placeholder="اكتب المحتوى التفصيلي للمرجع"></textarea>
+                    </div>
+<div class="form-group">
+                        <label for="tags">الكلمات المفتاحية</label>
+                        <input type="text" id="tags" name="tags" placeholder="أدخل الكلمات المفتاحية مفصولة بفاصلة">
+                        <small>مثال: تكنولوجيا، معلومات، مكتبات</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="isbn">رقم ISBN (إن وجد)</label>
+                        <input type="text" id="isbn" name="isbn" placeholder="978-0-123456-78-9">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="publisher">الناشر</label>
+                            <input type="text" id="publisher" name="publisher" placeholder="اسم الناشر">
+                        </div>
+                        <div class="form-group">
+                            <label for="publishYear">سنة النشر</label>
+                            <input type="number" id="publishYear" name="publishYear" min="1900" max="2024" placeholder="2024">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                <polyline points="7 3 7 8 15 8"></polyline>
+                            </svg>
+                            حفظ المرجع
+                        </button>
+                        <button type="reset" class="btn btn-secondary">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="1 4 1 10 7 10"></polyline>
+                                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                            </svg>
+                            إعادة تعيين
+                        </button>
+                        <button type="button" class="btn btn-outline" onclick="navigateTo('browse-references')">
+                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                            عرض المراجع
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- صفحة تصفح المراجع -->
+        <section id="browse-references" class="page-section">
+            <div class="container">
+                <div class="page-header">
+                    <h2>تصفح المراجع</h2>
+                    <p>استعرض وابحث في مكتبة المراجع المتخصصة</p>
+                </div>
+
+                <div class="search-filters">
+                    <div class="search-bar">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        <input type="text" id="search-input" placeholder="ابحث في العناوين والمؤلفين والوصف..." aria-label="بحث">
+                        <button id="search-btn" class="btn btn-primary">بحث</button>
+                        <ul id="search-suggestions" class="search-suggestions" role="listbox" aria-label="اقتراحات البحث"></ul>
+                    </div>
+                    
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label for="type-filter">نوع المرجع:</label>
+<select id="type-filter">
+                                <option value="">جميع الأنواع</option>
+                                <option value="قاموس">قاموس</option>
+                                <option value="موسوعة">موسوعة</option>
+                                <option value="دليل">دليل</option>
+                                <option value="ببلوجرافيا">ببلوجرافيا</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="category-filter">التصنيف:</label>
+                            <select id="category-filter">
+                                <option value="">جميع التصنيفات</option>
+                                <option value="علوم الحاسوب">علوم الحاسوب</option>
+                                <option value="الطب والصحة">الطب والصحة</option>
+                                <option value="الهندسة">الهندسة</option>
+                                <option value="العلوم الطبيعية">العلوم الطبيعية</option>
+                                <option value="العلوم الاجتماعية">العلوم الاجتماعية</option>
+                                <option value="الأدب واللغة">الأدب واللغة</option>
+                                <option value="التاريخ">التاريخ</option>
+                                <option value="الفلسفة">الفلسفة</option>
+                                <option value="التربية">التربية</option>
+                                <option value="الاقتصاد">الاقتصاد</option>
+                                <option value="القانون">القانون</option>
+                                <option value="الفنون">الفنون</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="contributor-filter">المساهم:</label>
+                            <select id="contributor-filter">
+                                <option value="">جميع المساهمين</option>
+                                <option value="شهاب دعبس">شهاب دعبس</option>
+                                <option value="سماء الخشن">سماء الخشن</option>
+                                <option value="فاطمة شريف">فاطمة شريف</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filters-actions">
+                            <button id="filters-toggle" class="btn btn-outline" aria-haspopup="true" aria-expanded="false">خيارات الفلاتر</button>
+                            <div id="filters-panel" class="filters-panel" hidden>
+                                <div class="panel-row">
+                                    <button id="clear-filters" class="btn btn-outline small">مسح</button>
+                                    <button id="save-filter" class="btn btn-outline small">حفظ</button>
+                                    <select id="filter-presets" aria-label="قوالب الفلاتر"><option value="">قوالب محفوظة</option></select>
+                                    <button id="load-filter" class="btn btn-outline small">تحميل</button>
+                                </div>
+                                <div class="panel-row">
+                                    <input type="file" id="import-file" accept=".json,.csv" style="display:none">
+                                    <button id="import-btn" class="btn small">استيراد</button>
+                                    <button id="export-btn" class="btn small" onclick="exportData()">تصدير</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-info">
+                    <span id="results-count">0</span> مرجع موجود
+                </div>
+
+                <div id="references-grid" class="references-grid">
+                    <!-- سيتم ملء المراجع هنا بواسطة JavaScript -->
+                </div>
+
+                <div id="no-results" class="no-results" style="display: none;">
+                    <svg class="no-results-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <h3>لا توجد نتائج</h3>
+                    <p>لم يتم العثور على مراجع تطابق معايير البحث المحددة</p>
+                    <button class="btn btn-primary" onclick="navigateTo('add-reference')">إضافة مرجع جديد</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة لوحة الفريق -->
+        <section id="team-dashboard" class="page-section">
+            <div class="container">
+                <div class="page-header">
+                    <h2>لوحة تحكم الفريق</h2>
+                    <p>إدارة ومتابعة مساهمات أعضاء الفريق</p>
+                </div>
+
+                <div class="dashboard-stats">
+<div class="stat-card">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <line x1="18" y1="20" x2="18" y2="10"></line>
+                                <line x1="12" y1="20" x2="12" y2="4"></line>
+                                <line x1="6" y1="20" x2="6" y2="14"></line>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="dashboard-total-references">0</div>
+                            <div class="stat-label">إجمالي المراجع</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number">3</div>
+                            <div class="stat-label">أعضاء الفريق</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="dashboard-categories">0</div>
+                            <div class="stat-label">التصنيفات</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-number" id="dashboard-this-month">0</div>
+                            <div class="stat-label">هذا الشهر</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="team-performance">
+                    <h3>أداء أعضاء الفريق</h3>
+                    <div class="performance-grid">
+                        <div class="member-performance">
+                            <div class="member-header">
+                                <div class="member-avatar">
+                                    <img src="https://ui-avatars.com/api/?name=%D8%B4%D9%87%D8%A7%D8%A8%20%D8%AF%D8%B9%D8%A8%D8%B3&background=1a237e&color=ffffff&size=256&rounded=true" alt="شهاب دعبس">
+                                </div>
+                                <div class="member-info">
+                                    <h4>شهاب دعبس</h4>
+                                </div>
+                            </div>
+                            <div class="member-stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-label">المساهمات:</span>
+                                    <span class="stat-value" id="shehab-total">0</span>
+                                </div>
+                                <div class="stat-item">
+<span class="stat-label">آخر مساهمة:</span>
+                                    <span class="stat-value" id="shehab-last">-</span>
+                                </div>
+                            </div>
+                            <div class="member-contributions" id="shehab-contributions-list">
+                                <!-- سيتم ملؤها بواسطة JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="member-performance">
+                            <div class="member-header">
+                                <div class="member-avatar">
+                                    <img src="https://ui-avatars.com/api/?name=%D8%B3%D9%85%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AE%D8%B4%D9%86&background=534bae&color=ffffff&size=256&rounded=true" alt="سماء الخشن">
+                                </div>
+                                <div class="member-info">
+                                    <h4>سماء الخشن</h4>
+                                </div>
+                            </div>
+                            <div class="member-stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-label">المساهمات:</span>
+                                    <span class="stat-value" id="samaa-total">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">آخر مساهمة:</span>
+                                    <span class="stat-value" id="samaa-last">-</span>
+                                </div>
+                            </div>
+                            <div class="member-contributions" id="samaa-contributions-list">
+                                <!-- سيتم ملؤها بواسطة JavaScript -->
+                            </div>
+                        </div>
+
+                        <div class="member-performance">
+                            <div class="member-header">
+                                <div class="member-avatar">
+                                    <img src="https://ui-avatars.com/api/?name=%D9%81%D8%A7%D8%B7%D9%85%D8%A9%20%D8%B4%D8%B1%D9%8A%D9%81&background=ff6f00&color=ffffff&size=256&rounded=true" alt="فاطمة شريف">
+                                </div>
+                                <div class="member-info">
+                                    <h4>فاطمة شريف</h4>
+                                </div>
+                            </div>
+                            <div class="member-stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-label">المساهمات:</span>
+                                    <span class="stat-value" id="fatima-total">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">آخر مساهمة:</span>
+                                    <span class="stat-value" id="fatima-last">-</span>
+                                </div>
+                            </div>
+                            <div class="member-contributions" id="fatima-contributions-list">
+                                <!-- سيتم ملؤها بواسطة JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>النشاط الأخير</h3>
+                    <div id="recent-activity-list" class="activity-list">
+                        <!-- سيتم ملؤها بواسطة JavaScript -->
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h3>إجراءات سريعة</h3>
+                    <div class="actions-grid">
+                        <button class="action-card" onclick="navigateTo('add-reference')">
+                            <div class="action-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+<line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                            </div>
+                            <h4>إضافة مرجع جديد</h4>
+                            <p>أضف مرجعاً جديداً إلى المكتبة</p>
+                        </button>
+                        <button class="action-card" onclick="navigateTo('browse-references')">
+                            <div class="action-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <path d="m21 21-4.35-4.35"></path>
+                                </svg>
+                            </div>
+                            <h4>تصفح المراجع</h4>
+                            <p>استعرض جميع المراجع المتاحة</p>
+                        </button>
+                        <button class="action-card" onclick="exportData()">
+                            <div class="action-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                            </div>
+                            <h4>تصدير البيانات</h4>
+                            <p>تصدير المراجع بصيغة JSON</p>
+                        </button>
+                        <button class="action-card" onclick="generateReport()">
+                            <div class="action-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                                </svg>
+                            </div>
+                            <h4>تقرير شامل</h4>
+                            <p>إنشاء تقرير عن المشروع</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة حول المشروع -->
+        <section id="about" class="page-section">
+            <div class="container">
+                <div class="page-header">
+                    <h2>حول المشروع</h2>
+                    <p>تعرف على أهداف ورؤية مشروع صناعة المراجع المتخصصة</p>
+                </div>
+
+                <div class="about-content">
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                            </svg>
+                        </div>
+                        <h3>رؤية المشروع</h3>
+                        <p>إنشاء منصة شاملة ومتطورة لصناعة وإدارة المراجع المتخصصة التي تخدم المجتمع الأكاديمي والبحثي في مختلف المجالات العلمية، مع التركيز على الجودة والدقة والشمولية في المحتوى المقدم.</p>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+</div>
+                        <h3>رسالة المشروع</h3>
+                        <p>نسعى إلى تطوير مصادر مرجعية عالية الجودة تساهم في تطوير البحث العلمي وتسهيل الوصول إلى المعلومات المتخصصة للباحثين والطلاب والأكاديميين، من خلال فريق متخصص في علم المكتبات والمعلومات.</p>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                        </div>
+                        <h3>أهداف المشروع</h3>
+                        <ul>
+                            <li>إنتاج مراجع متخصصة عالية الجودة في مختلف المجالات العلمية</li>
+                            <li>توفير منصة رقمية سهلة الاستخدام للوصول إلى المراجع</li>
+                            <li>تطوير مهارات الطلاب في صناعة المراجع والفهرسة</li>
+                            <li>خدمة المجتمع الأكاديمي والبحثي المحلي والعربي</li>
+                            <li>تعزيز التعاون بين الطلاب في المشاريع الأكاديمية</li>
+                            <li>إثراء المحتوى العربي في مجال المراجع المتخصصة</li>
+                        </ul>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="3" y1="9" x2="21" y2="9"></line>
+                                <line x1="9" y1="21" x2="9" y2="9"></line>
+                            </svg>
+                        </div>
+                        <h3>المنهجية والمعايير</h3>
+                        <ul>
+                            <li><strong>معايير الجودة:</strong> اتباع المعايير الدولية في إعداد المراجع</li>
+                            <li><strong>المراجعة العلمية:</strong> مراجعة دقيقة لجميع المحتويات قبل النشر</li>
+                            <li><strong>التحديث المستمر:</strong> تحديث المراجع بانتظام لضمان دقة المعلومات</li>
+                            <li><strong>التوثيق:</strong> توثيق جميع المصادر وفقاً للمعايير الأكاديمية</li>
+                            <li><strong>الشمولية:</strong> تغطية شاملة للموضوعات في كل مجال</li>
+                        </ul>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                        <h3>التواصل والدعم</h3>
+                        <div class="contact-info">
+                            <p><strong>الجهة المشرفة:</strong> د/ أسماء صلاح</p>
+                            <p><strong>القسم:</strong> قسم المكتبات والمعلومات</p>
+                            <p><strong>الكلية:</strong> كلية الآداب - جامعة المنوفية</p>
+                            <p><strong>البريد الإلكتروني:</strong> <a href="/cdn-cgi/l/email-protection" class="cf_email" data-cfemail="c3afaaa1b1a2b1ba83aea6adaca5aaa2eda6a7b6eda6a4">[email&#160;protected]</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- hidden single file input for avatar uploads -->
+    <input type="file" id="avatar-file" accept="image/*" style="display:none" />
+
+    <!-- الفوتر -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>مشروع صناعة المراجع المتخصصة</h4>
+<p>مبادرة أكاديمية لخدمة المجتمع العلمي والبحثي</p>
+                </div>
+                <div class="footer-section">
+                    <h4>كلية الآداب</h4>
+                    <p>جامعة المنوفية</p>
+                    <p>قسم المكتبات والمعلومات</p>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#add-reference" onclick="navigateTo('add-reference')">إضافة مرجع</a></li>
+                        <li><a href="#browse-references" onclick="navigateTo('browse-references')">تصفح المراجع</a></li>
+                        <li><a href="#team-dashboard" onclick="navigateTo('team-dashboard')">لوحة الفريق</a></li>
+                        <li><a href="#about" onclick="navigateTo('about')">حول المشروع</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 مشروع صناعة المراجع المتخصصة - جامعة المنوفية. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة التفاصيل المنبثقة -->
+    <div id="reference-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modal-body">
+                <!-- سيتم ملؤها بواسطة JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- رسائل التنبيه -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="./script.js"></script>
+</body>
+
+</html>
